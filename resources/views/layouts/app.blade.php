@@ -23,7 +23,7 @@
             <!-- Page Heading -->
             @isset($header)
                 <header class="relative">
-                    <div class="max-w-7xl mx-auto pt-10 pb-2 px-4 sm:px-6 lg:px-8">
+                    <div class="{{ $width }} mx-auto pt-10 pb-2 px-4 sm:px-6 lg:px-8">
                         {{ $header }}
                     </div>
                 </header>

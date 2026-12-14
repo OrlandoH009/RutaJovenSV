@@ -35,5 +35,11 @@
     "Cancel": "Cancelar",
     "Forgot Password": "Recuperar contraseña",
     "No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.": "No hay problema. Indícanos tu correo y te enviaremos un enlace para elegir una nueva contraseña.",
-    "You're logged in!": "¡Has iniciado sesión!"
+    "You're logged in!": "¡Has iniciado sesión!",
+    "Pagination Navigation": "Navegación de páginas",
+    "Go to page :page": "Ir a la página :page",
+    "Showing": "Mostrando",
+    "to": "a",
+    "of": "de",
+    "results": "resultados"
 }

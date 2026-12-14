@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout width="max-w-3xl">
     <x-slot name="header">
         <x-back-link :href="route('admin.questions.index')" label="Volver a preguntas" />
         <h2 class="display text-3xl sm:text-4xl">{{ $question->exists ? 'Editar pregunta' : 'Nueva pregunta' }}</h2>

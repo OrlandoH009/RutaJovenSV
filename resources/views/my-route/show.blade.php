@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout width="max-w-3xl">
     <x-slot name="header">
         <x-back-link :href="route('dashboard')" label="Volver al dashboard" />
         <h2 data-animate="words" class="display text-3xl sm:text-4xl">Mi Ruta</h2>

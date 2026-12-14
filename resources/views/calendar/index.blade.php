@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout width="max-w-6xl">
     <x-slot name="header">
         <x-back-link :href="route('home')" label="Volver al inicio" />
         <h2 data-animate="words" class="display text-3xl sm:text-4xl">Calendario de admisión</h2>

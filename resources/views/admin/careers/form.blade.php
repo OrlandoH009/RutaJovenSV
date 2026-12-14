@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout width="max-w-3xl">
     <x-slot name="header">
         <x-back-link :href="route('admin.careers.index')" label="Volver a carreras" />
         <h2 class="display text-3xl sm:text-4xl">{{ $career->exists ? 'Editar carrera' : 'Nueva carrera' }}</h2>

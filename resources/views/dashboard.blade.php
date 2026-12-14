@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout width="max-w-6xl">
     <x-slot name="header">
         <h2 data-animate="words" class="display text-3xl sm:text-4xl">Hola, {{ auth()->user()->name }} 👋</h2>
     </x-slot>

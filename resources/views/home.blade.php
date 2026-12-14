@@ -217,13 +217,28 @@
                 <p data-animate="up" class="mt-4 max-w-md text-gray-400">Sin cajas negras: ves por qué una carrera aparece en tus resultados y cuánto pesa cada interés.</p>
                 <a href="{{ auth()->check() ? route('questionnaire.show') : route('register') }}" class="btn-primary mt-6">Descubrir mi perfil →</a>
             </div>
-            <div data-type class="rounded-2xl border border-white/10 bg-black/30 p-5 font-mono text-sm leading-7 text-emerald-300 shadow-2xl">
-                <div class="mb-3 flex gap-1.5"><span class="h-3 w-3 rounded-full bg-red-400/70"></span><span class="h-3 w-3 rounded-full bg-yellow-400/70"></span><span class="h-3 w-3 rounded-full bg-emerald-400/70"></span></div>
-                <div data-type-line>$ rutajoven perfil --analizar</div>
-                <div data-type-line class="text-gray-400">› Respuestas procesadas: 24</div>
-                <div data-type-line class="text-gray-400">› Afinidad más alta: Tecnología (86%)</div>
-                <div data-type-line class="text-gray-400">› Carreras compatibles encontradas</div>
-                <div data-type-line>✓ Perfil listo</div>
+            <div data-animate="up" class="rounded-2xl border border-white/10 bg-white/5 p-6 shadow-2xl">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <div class="text-xs font-semibold uppercase tracking-wide text-emerald-400">¿Por qué te la recomendamos?</div>
+                        <div class="mt-1 font-display text-2xl text-white">Ingeniería en Sistemas</div>
+                    </div>
+                    <div class="shrink-0 rounded-full bg-emerald-500/15 px-3 py-1 text-sm font-semibold text-emerald-300">82% afín</div>
+                </div>
+                <div class="mt-6 space-y-4 text-sm">
+                    @foreach ([['Tecnología', 86, 'pesa mucho en esta carrera'], ['Ciencias', 64, 'pesa medio'], ['Arte y diseño', 42, 'pesa poco']] as [$interest, $score, $weight])
+                        <div>
+                            <div class="mb-1 flex justify-between gap-2">
+                                <span class="text-gray-200">{{ $interest }} <span class="text-gray-500">· {{ $weight }}</span></span>
+                                <span class="text-gray-400">{{ $score }}%</span>
+                            </div>
+                            <div class="h-2 overflow-hidden rounded-full bg-white/10">
+                                <div data-bar="{{ $score }}" class="h-2 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+                <p class="mt-5 text-xs text-gray-500">Ejemplo ilustrativo: tu perfil real sale de tus respuestas al cuestionario.</p>
             </div>
         </div>
     </section>

@@ -162,7 +162,6 @@ function initScrollAnimations() {
  *  - [data-animate="words"] → Texts reveal: el titular entra palabra por palabra (blur + slide) al verse.
  *  - [data-draw]            → trazo SVG que se dibuja al entrar en viewport.
  *  - [data-match]           → filas .match-row pasan queued → running → passed.
- *  - [data-type]            → líneas [data-type-line] que se "teclean" una tras otra.
  */
 function splitWords(node) {
     [...node.childNodes].forEach((child) => {
@@ -225,25 +224,6 @@ function initShowcase() {
                     row.classList.remove('is-running');
                     row.classList.add('is-passed');
                 });
-            });
-        });
-    });
-
-    document.querySelectorAll('[data-type]').forEach((box) => {
-        const lines = [...box.querySelectorAll('[data-type-line]')];
-        const texts = lines.map((line) => line.textContent);
-        if (reduceMotion) return;
-        lines.forEach((line) => (line.textContent = ''));
-        once(box, () => {
-            const tl = gsap.timeline();
-            lines.forEach((line, i) => {
-                const state = { n: 0 };
-                tl.to(state, {
-                    n: texts[i].length,
-                    duration: Math.max(0.3, texts[i].length * 0.02),
-                    ease: 'none',
-                    onUpdate: () => (line.textContent = texts[i].slice(0, Math.round(state.n))),
-                }, '+=0.25');
             });
         });
     });

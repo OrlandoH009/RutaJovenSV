@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout width="max-w-2xl">
     <x-slot name="header">
         <x-back-link :href="route('dashboard')" label="Volver al dashboard" />
         <h2 class="display text-3xl sm:text-4xl">Cuestionario de intereses</h2>

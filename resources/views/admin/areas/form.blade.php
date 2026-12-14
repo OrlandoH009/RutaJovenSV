@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout width="max-w-2xl">
     <x-slot name="header">
         <x-back-link :href="route('admin.areas.index')" label="Volver a áreas" />
         <h2 class="display text-3xl sm:text-4xl">{{ $area->exists ? 'Editar área académica' : 'Nueva área académica' }}</h2>

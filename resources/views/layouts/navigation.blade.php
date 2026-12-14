@@ -19,9 +19,9 @@
 
                 @php
                     $tools = array_values(array_filter([
-                        ['compare.index', 'âš–ï¸', 'Comparador', 'Pon carreras lado a lado', true],
-                        ['cost-simulator.show', 'ðŸ’°', 'Simulador de costos', 'Calcula cuÃ¡nto te costarÃ­a estudiar', auth()->check()],
-                        ['calendar.index', 'ðŸ“…', 'Calendario', 'Fechas de admisiÃ³n y becas', true],
+                        ['compare.index', '⚖️', 'Comparador', 'Pon carreras lado a lado', true],
+                        ['cost-simulator.show', '💰', 'Simulador de costos', 'Calcula cuánto te costaría estudiar', auth()->check()],
+                        ['calendar.index', '📅', 'Calendario', 'Fechas de admisión y becas', true],
                     ], fn ($i) => $i[4]));
                     $toolsActive = request()->routeIs('compare.*', 'cost-simulator.*', 'calendar.*');
                     $isAdmin = auth()->check() && auth()->user()->hasRole('admin');
@@ -117,14 +117,14 @@
                                 <x-dropdown-link :href="route('logout')"
                                         onclick="event.preventDefault();
                                                     this.closest('form').submit();">
-                                    {{ __('Cerrar sesiÃ³n') }}
+                                    {{ __('Cerrar sesión') }}
                                 </x-dropdown-link>
                             </form>
                         </x-slot>
                     </x-dropdown>
                 @else
                     <div class="flex items-center gap-2">
-                        <a href="{{ route('login') }}" class="px-2 text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-100">{{ __('Iniciar sesiÃ³n') }}</a>
+                        <a href="{{ route('login') }}" class="px-2 text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-100">{{ __('Iniciar sesión') }}</a>
                         <a href="{{ route('register') }}" class="btn-primary !py-2">{{ __('Crear cuenta') }}</a>
                     </div>
                 @endauth
@@ -208,13 +208,13 @@
                         <x-responsive-nav-link :href="route('logout')"
                                 onclick="event.preventDefault();
                                             this.closest('form').submit();">
-                            {{ __('Cerrar sesiÃ³n') }}
+                            {{ __('Cerrar sesión') }}
                         </x-responsive-nav-link>
                     </form>
                 </div>
             @else
                 <div class="mt-3 space-y-1">
-                    <x-responsive-nav-link :href="route('login')">{{ __('Iniciar sesiÃ³n') }}</x-responsive-nav-link>
+                    <x-responsive-nav-link :href="route('login')">{{ __('Iniciar sesión') }}</x-responsive-nav-link>
                     <x-responsive-nav-link :href="route('register')">{{ __('Crear cuenta') }}</x-responsive-nav-link>
                 </div>
             @endauth

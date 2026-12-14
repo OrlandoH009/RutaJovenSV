@@ -12,16 +12,22 @@
                 <div class="font-medium text-gray-900 dark:text-slate-100">Explorar</div>
                 <a class="block text-gray-500 hover:text-emerald-600 dark:text-slate-400" href="{{ route('careers.index') }}">Carreras</a>
                 <a class="block text-gray-500 hover:text-emerald-600 dark:text-slate-400" href="{{ route('institutions.index') }}">Instituciones</a>
+                <a class="block text-gray-500 hover:text-emerald-600 dark:text-slate-400" href="{{ route('calendar.index') }}">Calendario</a>
             </div>
             <div class="space-y-2">
                 <div class="font-medium text-gray-900 dark:text-slate-100">Herramientas</div>
                 <a class="block text-gray-500 hover:text-emerald-600 dark:text-slate-400" href="{{ route('compare.index') }}">Comparador</a>
+                @auth
+                    <a class="block text-gray-500 hover:text-emerald-600 dark:text-slate-400" href="{{ route('cost-simulator.show') }}">Simulador de costos</a>
+                @endauth
                 <a class="block text-gray-500 hover:text-emerald-600 dark:text-slate-400" href="{{ route('search.index') }}">Buscar</a>
             </div>
             <div class="space-y-2">
                 <div class="font-medium text-gray-900 dark:text-slate-100">Cuenta</div>
                 @auth
                     <a class="block text-gray-500 hover:text-emerald-600 dark:text-slate-400" href="{{ route('dashboard') }}">Dashboard</a>
+                    <a class="block text-gray-500 hover:text-emerald-600 dark:text-slate-400" href="{{ route('my-route.show') }}">Mi Ruta</a>
+                    <a class="block text-gray-500 hover:text-emerald-600 dark:text-slate-400" href="{{ route('interest-profile.show') }}">Mi perfil de intereses</a>
                 @else
                     <a class="block text-gray-500 hover:text-emerald-600 dark:text-slate-400" href="{{ route('login') }}">Iniciar sesión</a>
                     <a class="block text-gray-500 hover:text-emerald-600 dark:text-slate-400" href="{{ route('register') }}">Crear cuenta</a>

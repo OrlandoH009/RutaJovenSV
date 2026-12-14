@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout width="max-w-5xl">
     <x-slot name="header">
         <x-back-link :href="route('careers.index')" label="Volver a carreras" />
         <div class="flex items-center justify-between flex-wrap gap-4">

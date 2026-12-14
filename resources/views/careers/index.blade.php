@@ -39,9 +39,9 @@
 
                         @endauth
 
-                        <button type="button" @click="$dispatch('quick-view', {{ $career->id }})" aria-label="Vista rápida de {{ $career->name }}" class="absolute right-3 top-3 z-10 rounded-full border border-gray-200 bg-gray-50/90 px-2.5 py-1 text-xs font-medium text-gray-500 backdrop-blur cursor-pointer transition duration-300 ease-out group-hover:-translate-y-1 hover:scale-105 hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-600 hover:shadow-md active:scale-95 dark:hover:border-emerald-600 dark:hover:bg-emerald-950/40 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-400">Vista rápida</button>
-                        <a href="{{ route('careers.show', $career) }}" class="h-full block p-5 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm transition duration-300 ease-out group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-emerald-900/5 group-hover:border-emerald-200 dark:group-hover:border-emerald-700">
-                        <div class="flex items-center gap-3 pr-24">
+                        <button type="button" @click="$dispatch('quick-view', {{ $career->id }})" aria-label="Vista rápida de {{ $career->name }}" class="absolute bottom-5 right-14 z-10 rounded-full border border-gray-200 bg-gray-50/90 px-2.5 py-1 text-xs font-medium text-gray-500 backdrop-blur cursor-pointer transition duration-300 ease-out group-hover:-translate-y-1 hover:scale-105 hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-600 hover:shadow-md active:scale-95 dark:hover:border-emerald-600 dark:hover:bg-emerald-950/40 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-400">Vista rápida</button>
+                        <a href="{{ route('careers.show', $career) }}" class="h-full block p-5 pb-16 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm transition duration-300 ease-out group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-emerald-900/5 group-hover:border-emerald-200 dark:group-hover:border-emerald-700">
+                        <div class="flex items-center gap-3">
                             <x-career-icon :career="$career" />
                             <div class="min-w-0">
                                 <div class="text-xs uppercase tracking-wide text-emerald-600 dark:text-emerald-400 font-semibold">{{ $career->academicArea?->name }}</div>

@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout width="max-w-6xl">
     <x-slot name="header">
         <x-back-link :href="route('admin.dashboard')" label="Volver al panel" />
         <h2 class="display text-3xl sm:text-4xl">Calendario</h2>

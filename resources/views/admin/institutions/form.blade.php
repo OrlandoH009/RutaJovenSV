@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout width="max-w-3xl">
     <x-slot name="header">
         <x-back-link :href="route('admin.institutions.index')" label="Volver a instituciones" />
         <h2 class="display text-3xl sm:text-4xl">{{ $institution->exists ? 'Editar institución' : 'Nueva institución' }}</h2>
