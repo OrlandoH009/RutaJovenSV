@@ -24,6 +24,25 @@
                 </div>
             @endunless
 
+            <section>
+                <h3 class="mb-3 font-semibold text-gray-900 dark:text-slate-100">Tu camino</h3>
+                <ol class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    @foreach ($steps as $step)
+                        <li data-animate="up" data-animate-group="steps">
+                            <a href="{{ route($step['route']) }}" class="card-hover flex h-full items-start gap-3 rounded-xl border bg-white p-5 shadow-sm dark:bg-slate-800 {{ $step['done'] ? 'border-emerald-200 dark:border-emerald-900' : 'border-gray-100 dark:border-slate-700' }}">
+                                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold {{ $step['done'] ? 'bg-emerald-600 text-white' : 'bg-gray-100 text-gray-500 dark:bg-slate-700 dark:text-slate-300' }}">
+                                    @if ($step['done']) ✓ @else {{ $loop->iteration }} @endif
+                                </span>
+                                <span class="min-w-0">
+                                    <span class="block font-medium text-gray-900 dark:text-slate-100">{{ $step['title'] }}</span>
+                                    <span class="block text-sm text-gray-500 dark:text-slate-400">{{ $step['status'] }}</span>
+                                </span>
+                            </a>
+                        </li>
+                    @endforeach
+                </ol>
+            </section>
+
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div class="lg:col-span-2 space-y-6">
                     <div data-animate="up" data-animate-group="dashboard-cards" class="card-hover bg-white dark:bg-slate-800 p-6 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
@@ -71,31 +90,23 @@
                     </div>
                 </div>
 
-                <div class="space-y-6">
-                    <div data-animate="up" data-animate-group="dashboard-cards" class="card-hover bg-white dark:bg-slate-800 p-6 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
-                        <h3 class="font-semibold text-gray-900 dark:text-slate-100 mb-4">Resumen</h3>
-                        <dl class="space-y-3 text-sm">
-                            <div data-animate="up" data-animate-group="summary-rows" class="flex justify-between">
-                                <dt class="text-gray-500 dark:text-slate-400">Carreras guardadas</dt>
-                                <dd class="font-medium text-gray-900 dark:text-slate-100"><span data-counter="{{ $savedCareersCount }}">0</span></dd>
-                            </div>
-                            <div data-animate="up" data-animate-group="summary-rows" class="flex justify-between">
-                                <dt class="text-gray-500 dark:text-slate-400">Instituciones guardadas</dt>
-                                <dd class="font-medium text-gray-900 dark:text-slate-100"><span data-counter="{{ $savedInstitutionsCount }}">0</span></dd>
-                            </div>
-                            <div data-animate="up" data-animate-group="summary-rows" class="flex justify-between gap-2">
-                                <dt class="text-gray-500 dark:text-slate-400">Objetivo en Mi Ruta</dt>
-                                <dd class="font-medium text-gray-900 dark:text-slate-100 text-right">{{ $route?->goal_text ?? 'Sin definir' }}</dd>
-                            </div>
-                        </dl>
-                    </div>
-
-                    <div data-animate="up" data-animate-group="dashboard-cards" class="card-hover bg-white dark:bg-slate-800 p-6 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm space-y-2">
-                        <h3 class="font-semibold text-gray-900 dark:text-slate-100 mb-2">Próximos pasos</h3>
-                        <a href="{{ route('my-route.show') }}" data-animate="up" data-animate-group="next-steps" class="group flex items-center text-sm text-emerald-700 dark:text-emerald-400 hover:underline"><span class="mr-1 transition-transform duration-200 group-hover:translate-x-1">→</span> Gestionar Mi Ruta</a>
-                        <a href="{{ route('compare.index') }}" data-animate="up" data-animate-group="next-steps" class="group flex items-center text-sm text-emerald-700 dark:text-emerald-400 hover:underline"><span class="mr-1 transition-transform duration-200 group-hover:translate-x-1">→</span> Comparar carreras</a>
-                        <a href="{{ route('cost-simulator.show') }}" data-animate="up" data-animate-group="next-steps" class="group flex items-center text-sm text-emerald-700 dark:text-emerald-400 hover:underline"><span class="mr-1 transition-transform duration-200 group-hover:translate-x-1">→</span> Simular costos</a>
-                        <a href="{{ route('institutions.index') }}" data-animate="up" data-animate-group="next-steps" class="group flex items-center text-sm text-emerald-700 dark:text-emerald-400 hover:underline"><span class="mr-1 transition-transform duration-200 group-hover:translate-x-1">→</span> Explorar instituciones</a>
+                <div data-animate="up" data-animate-group="dashboard-cards" class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm self-start">
+                    <h3 class="font-semibold text-gray-900 dark:text-slate-100 mb-3">Herramientas</h3>
+                    <div class="space-y-1">
+                        @foreach ([
+                            ['compare.index', '⚖️', 'Comparador', 'Pon carreras lado a lado'],
+                            ['cost-simulator.show', '💰', 'Simulador de costos', 'Calcula cuánto te costaría estudiar'],
+                            ['calendar.index', '📅', 'Calendario', 'Fechas de admisión y becas'],
+                            ['institutions.index', '🏛️', 'Instituciones', 'Dónde estudiar cada carrera'],
+                        ] as [$toolRoute, $icon, $title, $desc])
+                            <a href="{{ route($toolRoute) }}" class="flex items-center gap-3 rounded-lg p-2 transition hover:bg-emerald-50 dark:hover:bg-slate-700/60">
+                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-lg ring-1 ring-emerald-100 dark:bg-emerald-950/40 dark:ring-emerald-900">{{ $icon }}</span>
+                                <span class="min-w-0">
+                                    <span class="block text-sm font-medium text-gray-900 dark:text-slate-100">{{ $title }}</span>
+                                    <span class="block truncate text-xs text-gray-500 dark:text-slate-400">{{ $desc }}</span>
+                                </span>
+                            </a>
+                        @endforeach
                     </div>
                 </div>
             </div>
